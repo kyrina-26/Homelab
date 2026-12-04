@@ -10,11 +10,11 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
     volumes:
-      - /srv/server/apps/calibre/config:/config
-      - /srv/server/storage/library:/import:ro
-      - /srv/server/storage/covers:/config/covers
-      - /srv/server/storage/exports:/config/export
-      - /srv/server/storage/plugins-install:/config/plugins-install:ro
+      - ${SERVER_APPS_DIR}/calibre/config:/config
+      - ${SERVER_STORAGE_DIR}/library:/import:ro
+      - ${SERVER_STORAGE_DIR}/covers:/config/covers
+      - ${SERVER_STORAGE_DIR}/exports:/config/export
+      - ${SERVER_STORAGE_DIR}/plugins-install:/config/plugins-install:ro
     expose:
       - "8181"
       - "8081"
@@ -30,7 +30,7 @@ services:
     environment:
       - TZ=${TZ}
     volumes:
-      - /srv/server/apps/korest/data:/data
+      - ${SERVER_APPS_DIR}/korest/data:/data
     expose:
       - "4242"
     networks:

@@ -7,7 +7,7 @@ services:
       SECRET_ENCRYPTION_KEY: "${SECRET_ENCRYPTION_KEY}"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - /srv/server/apps/homarr/appdata:/appdata
+      - ${SERVER_APPS_DIR}/homarr/appdata:/appdata
     expose:
       - "3000"
     networks:

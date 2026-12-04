@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - /srv/server/apps/portainer/data:/data
+      - ${SERVER_APPS_DIR}/portainer/data:/data
     expose:
       - "9000"
     networks:

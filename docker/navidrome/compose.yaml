@@ -11,8 +11,8 @@ services:
     expose:
       - "4533"
     volumes:
-      - /srv/server/apps/navidrome:/data
-      - /srv/server/storage/music:/music:ro
+      - ${SERVER_APPS_DIR}/navidrome:/data
+      - ${SERVER_STORAGE_DIR}/music:/music:ro
     networks:
       - nginx_proxy
 
@@ -35,7 +35,7 @@ services:
     container_name: navilist
     restart: unless-stopped
     volumes:
-      - /srv/server/apps/navilist/data:/app/data
+      - ${SERVER_APPS_DIR}/navilist/data:/app/data
     networks:
       - nginx_proxy
 networks:

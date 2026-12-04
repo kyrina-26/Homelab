@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - /srv/server/apps/uptime-kuma/data:/app/data
+      - ${SERVER_APPS_DIR}/uptime-kuma/data:/app/data
     expose:
       - "3001"
     networks:
