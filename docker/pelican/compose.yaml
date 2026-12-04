@@ -1,0 +1,57 @@
+
+services:
+  panel:
+    image: ghcr.io/pelican/panel:latest
+    container_name: pelican-panel
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "${APP_DOMAIN}:${NGINX_IP}"
+    volumes:
+      - ${SERVER_APPS_DIR}/pelican/data:/pelican-data
+      - ${SERVER_APPS_DIR}/pelican/logs:/var/www/html/storage/logs
+    environment:
+      XDG_DATA_HOME: /pelican-data
+      APP_URL: "${APP_URL}"
+      ADMIN_EMAIL: "${ADMIN_EMAIL}"
+      BEHIND_PROXY: "true"
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES}"
+    networks:
+      - proxy
+
+  wings:
+    image: ghcr.io/pelican/wings:latest
+    container_name: pelican-wings
+    restart: unless-stopped
+    tty: true
+    environment:
+      TZ: "${TZ}"
+      WINGS_UID: "${PUID}"
+      WINGS_GID: "${PGID}"
+      WINGS_USERNAME: "pelican"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - ${SERVER_APPS_DIR}/pelican/wings/config:/etc/pelican
+      - ${SERVER_APPS_DIR}/pelican/wings/logs:/var/log/pelican
+      - ${SERVER_APPS_DIR}/pelican/wings/tmp:${SERVER_APPS_DIR}/pelican/wings/tmp
+      - ${SERVER_STORAGE_DIR}/pelican:/var/lib/pelican
+    expose:
+      - "8080"
+    networks:
+      - proxy
+      - wings0
+
+networks:
+  proxy:
+    name: nginx_proxy
+    external: true
+
+  wings0:
+    name: wings0
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "${WINGS_SUBNET}"
+    driver_opts:
+      com.docker.network.bridge.name: wings0
