@@ -41,6 +41,7 @@ The project emphasizes maintainable configurations, network security, service ma
 | **Navidrome** | Self-hosted music streaming server |
 | **Feishin** | Music streaming client for Navidrome |
 | **naviList** | Playlist manager and importer for Navidrome |
+| **Pelican** | Game server management platform (Panel and Wings) |
 
 ## Installation and Deployment
 
