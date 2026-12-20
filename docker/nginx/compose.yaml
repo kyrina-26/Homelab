@@ -6,6 +6,8 @@ services:
     ports:
       - "${SERVER_IP}:80:80"
       - "${SERVER_IP}:443:443"
+      - "${TAILSCALE_IP}:80:80"
+      - "${TAILSCALE_IP}:443:443"
     volumes:
       - ${SERVER_APPS_DIR}/nginx/data:/data
       - ${SERVER_APPS_DIR}/nginx/letsencrypt:/etc/letsencrypt

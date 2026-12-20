@@ -24,6 +24,8 @@ services:
     container_name: pelican-wings
     restart: unless-stopped
     tty: true
+    ports:
+      - "2022:2022"
     environment:
       TZ: "${TZ}"
       WINGS_UID: "${PUID}"
@@ -36,6 +38,8 @@ services:
       - ${SERVER_APPS_DIR}/pelican/wings/logs:/var/log/pelican
       - ${SERVER_APPS_DIR}/pelican/wings/tmp:${SERVER_APPS_DIR}/pelican/wings/tmp
       - ${SERVER_STORAGE_DIR}/pelican:/var/lib/pelican
+      - ${SERVER_STORAGE_DIR}/pelican:/var/lib/pelican
+      - ${SERVER_STORAGE_DIR}/pelican:${SERVER_STORAGE_DIR}/pelican
     expose:
       - "8080"
     networks:
